@@ -21,6 +21,8 @@ const MESSAGE =
 // not only white space. Only a valid entry goes before the judge; an
 // invalid one is listed with 0 and no rate, and takes no prize. Refuse to
 // write anything that would fail the gate instead of shipping it.
+// A second guard: the entry is one sentence, so it must hold no newline —
+// a line that wraps would read as two entries, not one commit message.
 function validate(line: string): void {
   const chars = [...line].length;
   if (chars < 1 || chars > 200) {
@@ -28,6 +30,9 @@ function validate(line: string): void {
   }
   if (line.trim().length === 0) {
     throw new Error("Message must not be only white space.");
+  }
+  if (/[\r\n]/.test(line)) {
+    throw new Error("Message must be a single line with no newline.");
   }
 }
 
